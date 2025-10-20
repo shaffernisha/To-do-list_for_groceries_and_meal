@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do-List</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Heading -->
+  <h1 class="main-heading text-center">To-Do List</h1>
+
+  <!-- Planner Card -->
+  <div class="card">
+    <div class="card-header text-center">
+      <h2>🥗 Meal & Groceries 🛍️</h2>
+    </div>
+
+    <div class="card-body p-0">
+      <!-- Tabs -->
+      <ul class="nav nav-tabs nav-fill" id="plannerTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="meal-tab" data-bs-toggle="tab" data-bs-target="#mealPane" type="button">
+            🍽️ Meals <span id="mealCount" class="badge badge-count ms-2">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="market-tab" data-bs-toggle="tab" data-bs-target="#marketPane" type="button">
+            🛒Groceries List <span id="marketCount" class="badge badge-count ms-2">0</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="plannerTabContent">
+
+        <!-- Meals Tab -->
+        <div class="tab-pane fade show active" id="mealPane" role="tabpanel">
+          <div class="input-group mb-3 mt-3">
+            <input type="text" id="mealInput" class="form-control form-control-lg" placeholder="Add a meal to prepare...">
+            <button class="btn btn-add px-4" id="addMealBtn">Add Meal</button>
+          </div>
+          <ul id="mealList" class="list-group list-group-flush"></ul>
+          <div id="mealEmpty" class="text-center text-muted py-5">
+            <p>📝 No meals planned yet. Start adding!</p>
+          </div>
+          <button class="btn btn-delete-all" id="deleteAllMeals">Delete All </button>
+        </div>
+
+        <!-- Market Tab -->
+        <div class="tab-pane fade" id="marketPane" role="tabpanel">
+          <div class="input-group mb-3 mt-3">
+            <input type="text" id="marketInput" class="form-control form-control-lg" placeholder="Add item to shopping list...">
+            <button class="btn btn-add px-4" id="addMarketBtn">Add Item</button>
+          </div>
+          <ul id="marketList" class="list-group list-group-flush"></ul>
+          <div id="marketEmpty" class="text-center text-muted py-5">
+            <p>🛒 Shopping list is empty. Add items!</p>
+          </div>
+          <button class="btn btn-delete-all" id="deleteAllMarket">Delete All Items</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
